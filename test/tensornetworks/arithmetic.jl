@@ -318,6 +318,18 @@ end
 
     @test isapprox(tt1, tt1)
     @test !isapprox(tt1, tt2; atol=1e-10)
+
+    s = Index(2; tags=["s"])
+    tt_ok = TN.TensorTrain([Tensor([1.0, 2.0], [s])])
+    tt_inf = TN.TensorTrain([Tensor([Inf, 2.0], [s])])
+    err = try
+        isapprox(tt_inf, tt_ok)
+        nothing
+    catch e
+        e
+    end
+    @test err isa ErrorException
+    @test occursin("Inf", err.msg)
 end
 
 @testset "TensorTrain dist" begin

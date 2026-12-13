@@ -20,5 +20,4 @@ makedocs(
         size_threshold_warn=150 * 2^10,
     ),
     checkdocs=:exports,
-    warnonly=[:missing_docs],
 )

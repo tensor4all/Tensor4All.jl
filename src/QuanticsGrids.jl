@@ -1,3 +1,9 @@
+"""
+    QuanticsGrids
+
+Wrapper module re-exporting the public `QuanticsGrids.jl` surface for
+discoverability under `Tensor4all`.
+"""
 module QuanticsGrids
 
 import ..UpstreamQuanticsGrids

@@ -1,3 +1,9 @@
+"""
+    QuanticsTCI
+
+Wrapper module re-exporting the public `QuanticsTCI.jl` surface for
+discoverability under `Tensor4all`.
+"""
 module QuanticsTCI
 
 import ..UpstreamQuanticsTCI

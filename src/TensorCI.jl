@@ -1,3 +1,10 @@
+"""
+    TensorCI
+
+Tensor cross interpolation layer exposing [`crossinterpolate2`](@ref)
+(returning [`TensorCI2`](@ref)) and re-exporting public symbols from
+`TensorCrossInterpolation.jl`.
+"""
 module TensorCI
 
 using TensorCrossInterpolation

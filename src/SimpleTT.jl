@@ -1,3 +1,9 @@
+"""
+    SimpleTT
+
+Pure-Julia raw-array tensor-train layer ([`TensorTrain`](@ref)) supporting
+MPS/MPO compression and MPO-MPO contraction.
+"""
 module SimpleTT
 
 export TensorTrain
@@ -23,7 +29,7 @@ function TensorTrain(tt::AbstractTensorTrain{T}) where {T}
     isempty(local_sitetensors) && throw(ArgumentError("cannot convert an empty abstract tensor train"))
     N = ndims(first(local_sitetensors))
     all(ndims(t) == N for t in local_sitetensors) || throw(
-        ArgumentError("all site tensors must have the same rank"),
+        ArgumentError("all site tensors must have the same rank $N, got ranks $(ndims.(local_sitetensors))"),
     )
     typed_sitetensors = convert(Vector{Array{T,N}}, local_sitetensors)
     return TensorTrain{T,N}(typed_sitetensors)
@@ -37,11 +43,21 @@ function _contract(
     idx_a::NTuple{n1,Int},
     idx_b::NTuple{n2,Int},
 ) where {T1,T2,N1,N2,n1,n2}
-    length(idx_a) == length(idx_b) || error("length(idx_a) != length(idx_b)")
-    length(unique(idx_a)) == length(idx_a) || error("idx_a contains duplicate elements")
-    length(unique(idx_b)) == length(idx_b) || error("idx_b contains duplicate elements")
-    all(1 <= idx <= N1 for idx in idx_a) || error("idx_a contains elements out of range")
-    all(1 <= idx <= N2 for idx in idx_b) || error("idx_b contains elements out of range")
+    length(idx_a) == length(idx_b) || throw(DimensionMismatch(
+        "Number of contracted indices must match: got length(idx_a)=$(length(idx_a)) and length(idx_b)=$(length(idx_b))",
+    ))
+    length(unique(idx_a)) == length(idx_a) || throw(ArgumentError(
+        "idx_a must not contain duplicate elements, got $idx_a (unique: $(Tuple(unique(idx_a))))",
+    ))
+    length(unique(idx_b)) == length(idx_b) || throw(ArgumentError(
+        "idx_b must not contain duplicate elements, got $idx_b (unique: $(Tuple(unique(idx_b))))",
+    ))
+    all(1 <= idx <= N1 for idx in idx_a) || throw(ArgumentError(
+        "idx_a elements must be in 1:$N1, got $idx_a (out of range: $(filter(idx -> !(1 <= idx <= N1), collect(idx_a))))",
+    ))
+    all(1 <= idx <= N2 for idx in idx_b) || throw(ArgumentError(
+        "idx_b elements must be in 1:$N2, got $idx_b (out of range: $(filter(idx -> !(1 <= idx <= N2), collect(idx_b))))",
+    ))
 
     rest_idx_a = setdiff(1:N1, idx_a)
     rest_idx_b = setdiff(1:N2, idx_b)
@@ -77,10 +93,13 @@ function _contractsitetensors(a::Array{T,4}, b::Array{T,4})::Array{T,4} where {T
 end
 
 function _check_mpo_contract_compatibility(a::TensorTrain{T,4}, b::TensorTrain{T,4}) where {T}
-    length(a) == length(b) || throw(ArgumentError("Tensor trains must have the same length."))
+    length(a) == length(b) || throw(DimensionMismatch(
+        "Tensor trains must have the same length, got $(length(a)) and $(length(b))",
+    ))
     for n in 1:length(a)
-        size(a.sitetensors[n], 3) == size(b.sitetensors[n], 2) ||
-            error("Tensor trains must share the identical index at n=$(n)!")
+        size(a.sitetensors[n], 3) == size(b.sitetensors[n], 2) || throw(DimensionMismatch(
+            "Tensor trains have mismatched contracted dimension at site $n: expected size(a.sitetensors[$n], 3) == size(b.sitetensors[$n], 2), got $(size(a.sitetensors[n], 3)) and $(size(b.sitetensors[n], 2))",
+        ))
     end
     return nothing
 end

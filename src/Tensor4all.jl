@@ -16,18 +16,32 @@ import QuanticsGrids as UpstreamQuanticsGrids
 import QuanticsTCI as UpstreamQuanticsTCI
 import InterpolativeQTT as UpstreamInterpolativeQTT
 
+"""
+    SKELETON_PHASE
+
+Boolean flag indicating whether `Tensor4all.jl` is still in its transitional
+restored-frontend phase (`true`) where some secondary surfaces remain
+placeholder stubs. It will be set to `false` once all deferred frontend
+features are implemented.
+"""
 const SKELETON_PHASE = true
 
 include("Core/Errors.jl")
 include("Core/BlasLapackInject.jl")
 include("Core/Backend.jl")
 include("Core/Index.jl")
+include("Core/TensorBackend.jl")
+include("Core/TensorHandleIO.jl")
 include("Core/Tensor.jl")
+include("Core/TensorStructured.jl")
+include("Core/TensorOps.jl")
+include("Core/TensorSelection.jl")
+include("Core/TensorFactorize.jl")
 include("Core/IndexOps.jl")
 
 include("SimpleTT.jl")
 include("TensorNetworks.jl")
-include("ITensorCompat.jl")
+include("ITensorCompat/ITensorCompat.jl")
 include("TensorCI.jl")
 include("QuanticsGrids.jl")
 include("QuanticsTCI.jl")

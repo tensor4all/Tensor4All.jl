@@ -36,4 +36,72 @@ end
         algorithm=:zipup,
         unexpected=:kw,
     )
+
+    @testset "Validation error types and actual/expected values (#108)" begin
+        arr = ones(2, 2)
+
+        err = try
+            Tensor4all.SimpleTT._contract(arr, arr, (1,), (1, 2))
+            nothing
+        catch e
+            e
+        end
+        @test err isa DimensionMismatch
+        @test occursin("1", err.msg) && occursin("2", err.msg)
+
+        err = try
+            Tensor4all.SimpleTT._contract(arr, arr, (1, 1), (1, 2))
+            nothing
+        catch e
+            e
+        end
+        @test err isa ArgumentError
+        @test occursin("(1, 1)", err.msg)
+
+        err = try
+            Tensor4all.SimpleTT._contract(arr, arr, (1, 2), (2, 2))
+            nothing
+        catch e
+            e
+        end
+        @test err isa ArgumentError
+        @test occursin("(2, 2)", err.msg)
+
+        err = try
+            Tensor4all.SimpleTT._contract(arr, arr, (3,), (1,))
+            nothing
+        catch e
+            e
+        end
+        @test err isa ArgumentError
+        @test occursin("1:2", err.msg) && occursin("3", err.msg)
+
+        err = try
+            Tensor4all.SimpleTT._contract(arr, arr, (1,), (0,))
+            nothing
+        catch e
+            e
+        end
+        @test err isa ArgumentError
+        @test occursin("1:2", err.msg) && occursin("0", err.msg)
+
+        err = try
+            Tensor4all.SimpleTT.contract(a, mpo; algorithm=:naive)
+            nothing
+        catch e
+            e
+        end
+        @test err isa DimensionMismatch
+        @test occursin("1", err.msg) && occursin("2", err.msg)
+
+        mpo_mismatch = Tensor4all.SimpleTT.TensorTrain([ones(1, 3, 2, 1)])
+        err = try
+            Tensor4all.SimpleTT.contract(a, mpo_mismatch; algorithm=:naive)
+            nothing
+        catch e
+            e
+        end
+        @test err isa DimensionMismatch
+        @test occursin("site 1", err.msg) && occursin("2", err.msg) && occursin("3", err.msg)
+    end
 end

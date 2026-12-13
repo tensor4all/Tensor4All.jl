@@ -1,3 +1,10 @@
+"""
+    QuanticsTransform
+
+Quantics tensor-train operator constructors returning
+[`Tensor4all.TensorNetworks.LinearOperator`](@ref) values backed by the
+`tensor4all-rs` C API.
+"""
 module QuanticsTransform
 
 import ..TensorNetworks
@@ -14,6 +21,7 @@ export unfuse_quantics_operator
 
 include("capi_helpers.jl")
 include("operators.jl")
+include("affine_operators.jl")
 include("unfuse.jl")
 
 end

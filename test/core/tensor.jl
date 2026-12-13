@@ -276,3 +276,22 @@ end
     ident = Tensor4all.delta(i, i2)
     @test Array(ident, i, i2) == Matrix{Float64}(I, 2, 2)
 end
+
+@testset "Core tensor backend error propagation (#107)" begin
+    for (label, fn) in (
+        ("csize vector", () -> Tensor4all._read_core_csize_vector_from_handle(C_NULL, :t4a_tensor_dims, "dimensions")),
+        ("dense f64", () -> Tensor4all._read_dense_f64_from_owned_handle(C_NULL)),
+        ("dense c64", () -> Tensor4all._read_dense_c64_from_owned_handle(C_NULL)),
+    )
+        err = try
+            fn()
+            nothing
+        catch e
+            e
+        end
+        @test err isa ArgumentError
+        msg = sprint(showerror, err)
+        @test occursin("failed: ", msg)
+        @test occursin("null", lowercase(msg))
+    end
+end

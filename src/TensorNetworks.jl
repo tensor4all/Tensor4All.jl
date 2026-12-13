@@ -1,3 +1,9 @@
+"""
+    TensorNetworks
+
+Indexed tensor-network layer centered on [`TensorTrain`](@ref) and
+[`LinearOperator`](@ref), backed by the `tensor4all-rs` TreeTN C API.
+"""
 module TensorNetworks
 
 using Libdl
@@ -44,8 +50,11 @@ include("TensorNetworks/index_ops.jl")
 include("TensorNetworks/identity_helpers.jl")
 include("TensorNetworks/backend/capi.jl")
 include("TensorNetworks/truncation_policy.jl")
-include("TensorNetworks/backend/tensors.jl")
+include("TensorNetworks/backend/tensors_write.jl")
+include("TensorNetworks/backend/tensors_metadata.jl")
+include("TensorNetworks/backend/tensors_read.jl")
 include("TensorNetworks/backend/treetn.jl")
+include("TensorNetworks/backend/treetn_ops.jl")
 include("TensorNetworks/backend/treetn_queries.jl")
 include("TensorNetworks/backend/treetn_dense.jl")
 include("TensorNetworks/backend/apply.jl")
