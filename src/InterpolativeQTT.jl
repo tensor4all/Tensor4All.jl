@@ -1,3 +1,9 @@
+"""
+    InterpolativeQTT
+
+Wrapper module re-exporting the public `InterpolativeQTT.jl` surface for
+discoverability under `Tensor4all`.
+"""
 module InterpolativeQTT
 
 import ..UpstreamInterpolativeQTT

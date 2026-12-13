@@ -37,9 +37,9 @@ Tensor4all
 
 ```@autodocs
 Modules = [Tensor4all]
-Pages = ["Tensor4all.jl", "Core/Errors.jl", "Core/Backend.jl", "Core/Index.jl", "Core/Tensor.jl", "Core/IndexOps.jl"]
+Pages = ["Tensor4all.jl", "Core/Errors.jl", "Core/Backend.jl", "Core/Index.jl", "Core/Tensor.jl", "Core/TensorStructured.jl", "Core/TensorOps.jl", "Core/TensorSelection.jl", "Core/TensorFactorize.jl", "Core/IndexOps.jl"]
 Private = false
-Order = [:type, :function]
+Order = [:constant, :type, :function]
 ```
 
 ## TensorNetworks
@@ -161,9 +161,13 @@ Tensor4all.TensorNetworks.evaluate!(ws, ev, grouped_values)
 @btime Tensor4all.TensorNetworks.evaluate!($ws, $ev, $grouped_values)
 ```
 
+```@docs
+Tensor4all.TensorNetworks
+```
+
 ```@autodocs
 Modules = [Tensor4all.TensorNetworks]
-Pages = ["TensorNetworks/types.jl", "TensorNetworks/operator_spaces.jl", "TensorNetworks/site_helpers.jl", "TensorNetworks/matchsiteinds.jl", "TensorNetworks/operator_mutations.jl", "TensorNetworks/transforms.jl", "TensorNetworks/index_ops.jl", "TensorNetworks/identity_helpers.jl", "TensorNetworks/truncation_policy.jl", "TensorNetworks/backend/apply.jl", "TensorNetworks/backend/treetn.jl", "TensorNetworks/backend/treetn_queries.jl", "TensorNetworks/backend/treetn_dense.jl", "TensorNetworks/backend/treetn_contract.jl", "TensorNetworks/backend/partial_contract.jl", "TensorNetworks/backend/treetn_evaluate.jl", "TensorNetworks/evaluator.jl", "TensorNetworks/backend/restructure/fuse_to.jl", "TensorNetworks/backend/restructure/split_to.jl", "TensorNetworks/backend/restructure/swap_site_indices.jl", "TensorNetworks/backend/restructure/restructure_to.jl", "TensorNetworks/backend/linsolve.jl", "TensorNetworks/random.jl", "TensorNetworks/bridge.jl", "TensorNetworks/deferred.jl"]
+Pages = ["TensorNetworks/types.jl", "TensorNetworks/operator_spaces.jl", "TensorNetworks/site_helpers.jl", "TensorNetworks/matchsiteinds.jl", "TensorNetworks/operator_mutations.jl", "TensorNetworks/transforms.jl", "TensorNetworks/index_ops.jl", "TensorNetworks/identity_helpers.jl", "TensorNetworks/truncation_policy.jl", "TensorNetworks/backend/apply.jl", "TensorNetworks/backend/treetn_ops.jl", "TensorNetworks/backend/treetn_queries.jl", "TensorNetworks/backend/treetn_dense.jl", "TensorNetworks/backend/treetn_contract.jl", "TensorNetworks/backend/partial_contract.jl", "TensorNetworks/backend/treetn_evaluate.jl", "TensorNetworks/evaluator.jl", "TensorNetworks/backend/restructure/fuse_to.jl", "TensorNetworks/backend/restructure/split_to.jl", "TensorNetworks/backend/restructure/swap_site_indices.jl", "TensorNetworks/backend/restructure/restructure_to.jl", "TensorNetworks/backend/linsolve.jl", "TensorNetworks/random.jl", "TensorNetworks/bridge.jl", "TensorNetworks/deferred.jl"]
 Private = false
 Order = [:type, :function]
 ```
@@ -190,9 +194,13 @@ BubbleTeaCI-specific helpers.
 Raw MPS blocks are read in `(left_link, site, right_link)` order. Raw MPO
 blocks are read in `(left_link, input_site, output_site, right_link)` order.
 
+```@docs
+Tensor4all.ITensorCompat
+```
+
 ```@autodocs
 Modules = [Tensor4all.ITensorCompat]
-Pages = ["ITensorCompat.jl"]
+Pages = ["ITensorCompat/ITensorCompat.jl", "ITensorCompat/mps.jl", "ITensorCompat/mpo.jl", "ITensorCompat/operations.jl"]
 Private = false
 Order = [:type, :function]
 ```
@@ -219,6 +227,10 @@ The important conventions are:
 - `compress!` supports `:LU`, `:CI`, and `:SVD`
 - `contract` supports `algorithm = :naive` and `algorithm = :zipup`
 
+```@docs
+Tensor4all.SimpleTT
+```
+
 ```@autodocs
 Modules = [Tensor4all.SimpleTT]
 Pages = ["SimpleTT.jl"]
@@ -236,6 +248,10 @@ Tensor4all.SimpleTT.contract
 
 It returns `TensorCI2` for the supported multi-site path. Conversion into the
 raw numerical TT layer happens through `Tensor4all.SimpleTT.TensorTrain(tci)`.
+
+```@docs
+Tensor4all.TensorCI
+```
 
 ```@autodocs
 Modules = [Tensor4all.TensorCI]
@@ -295,9 +311,13 @@ pullback-style usage follow the usual matrix-transpose relation. Boundary
 condition keywords (`:periodic` or `:open`) are constructor-specific and apply
 to the transformed source variables documented by each constructor.
 
+```@docs
+Tensor4all.QuanticsTransform
+```
+
 ```@autodocs
 Modules = [Tensor4all.QuanticsTransform]
-Pages = ["QuanticsTransform/QuanticsTransform.jl", "QuanticsTransform/operators.jl", "QuanticsTransform/unfuse.jl"]
+Pages = ["QuanticsTransform/QuanticsTransform.jl", "QuanticsTransform/operators.jl", "QuanticsTransform/affine_operators.jl", "QuanticsTransform/unfuse.jl"]
 Private = false
 Order = [:function]
 ```
@@ -345,6 +365,12 @@ const IQTT = Tensor4all.InterpolativeQTT
 
 # single-scale Chebyshev QTT approximation
 tt = IQTT.interpolatesinglescale(x -> exp(-x^2), -2.0, 2.0, 8, 20)
+```
+
+```@docs
+Tensor4all.QuanticsGrids
+Tensor4all.QuanticsTCI
+Tensor4all.InterpolativeQTT
 ```
 
 ```@autodocs

@@ -9,13 +9,18 @@ end
 
 """
     linkind(tt, i)
-    linkinds(tt)
-    linkinds(tt, i)
 
-Return the shared bond indices between adjacent tensors in `tt`.
+Return the shared bond index between adjacent tensors `i` and `i + 1` in `tt`.
 """
 linkind(tt::TensorTrain, i::Integer) = linkinds(tt, i)
 
+"""
+    linkinds(tt)
+    linkinds(tt, i)
+
+Return the shared bond indices between adjacent tensors in `tt`, or the single
+bond index between sites `i` and `i + 1`.
+"""
 function linkinds(tt::TensorTrain)
     isempty(tt.data) && return Index[]
 
